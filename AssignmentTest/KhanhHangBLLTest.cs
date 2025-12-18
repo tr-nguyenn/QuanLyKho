@@ -11,14 +11,16 @@ namespace AssignmentTest
     [TestFixture]
     public class KhanhHangBLLTest
     {
+        #region Khởi tạo
         private KhachHangBLL bll;
         [SetUp]
         public void Setup()
         {
             bll = new KhachHangBLL();
         }
+        #endregion
 
-        // Test KiemTraInput
+        #region Test KiemTraInput
         [Test]
         public void KiemTraInput_EmptyTenKhachHang_ReturnsError()
         {
@@ -58,8 +60,9 @@ namespace AssignmentTest
             var result = bll.KiemTraInput(kh);
             Assert.That(result, Is.EqualTo("OK"));
         }
+        #endregion
 
-        // Test ThemKhachHang khi input sai (không cần DAL)
+        #region Test ThemKhachHang
         [Test]
         public void ThemKhachHang_TenKhachHangRong_ReturnsError()
         {
@@ -104,8 +107,9 @@ namespace AssignmentTest
 
             Assert.That(result, Is.EqualTo("Vui lòng nhập địa chỉ của khách hàng!"));
         }
+        #endregion
 
-        // Test UpdateKhachHang khi input sai (không cần DAL)
+        #region Test UpdateKhachHang
         [Test]
         public void UpdateKhachHang_TenKhachHangRong_ReturnsError()
         {
@@ -150,5 +154,6 @@ namespace AssignmentTest
 
             Assert.That(result, Is.EqualTo("Vui lòng nhập địa chỉ của khách hàng!"));
         }
+        #endregion
     }
 }

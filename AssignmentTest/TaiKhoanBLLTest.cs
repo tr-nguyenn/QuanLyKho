@@ -10,6 +10,7 @@ namespace AssignmentTest
     [TestFixture]
     public class TaiKhoanBLLTests
     {
+        #region khởi tạo 
         TaiKhoanBLL bll;
 
         [SetUp]
@@ -18,7 +19,9 @@ namespace AssignmentTest
             bll = new TaiKhoanBLL();
         }
 
-        // 1. Test KiemTraDangNhap
+        #endregion
+
+        #region Test KiemTraDangNhap
         [Test]
         public void KiemTraDangNhap_EmptyEmail_ReturnsError()
         {
@@ -47,7 +50,9 @@ namespace AssignmentTest
             Assert.AreEqual("OK", result);
         }
 
-        // 2. Test KiemTraEmail
+        #endregion
+
+        #region  Test KiemTraEmail
         [Test]
         public void KiemTraEmail_Empty_ReturnsError()
         {
@@ -68,8 +73,9 @@ namespace AssignmentTest
             var result = bll.KiemTraEmail("user@test.com");
             Assert.AreEqual("OK", result);
         }
+        #endregion
 
-        // 3. Test KiemTraMatKhauMoi
+        #region Test KiemTraMatKhauMoi
         [Test]
         public void KiemTraMatKhauMoi_Empty_ReturnsError()
         {
@@ -97,5 +103,6 @@ namespace AssignmentTest
             var result = bll.KiemTraMatKhauMoi("123456", "123456");
             Assert.AreEqual("OK", result);
         }
+        #endregion
     }
 }

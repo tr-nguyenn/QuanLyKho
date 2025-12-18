@@ -11,6 +11,7 @@ namespace AssignmentTest
     [TestFixture]
     public class NhanVienBLLTest
     {
+        #region Khởi tạo
         private NhanVienBLL bll;
 
         [SetUp]
@@ -18,8 +19,9 @@ namespace AssignmentTest
         {
             bll = new NhanVienBLL();
         }
+        #endregion
 
-        // Test KiemTraInput
+        #region Test KiemTraInput
         [Test]
         public void KiemTraInput_EmptyHoTen_ReturnsError()
         {
@@ -59,9 +61,9 @@ namespace AssignmentTest
             var result = bll.KiemTraInput(nv, "123456");
             Assert.That(result, Is.EqualTo("OK"));
         }
+        #endregion
 
-
-        // Test ThemNhanVien với input sai
+        #region Test ThemNhanVien
         [Test]
         public void ThemNhanVien_EmptyHoTen_ReturnsInputError()
         {
@@ -93,9 +95,9 @@ namespace AssignmentTest
             var result = bll.ThemNhanVien(nv, "654321");
             Assert.That(result, Is.EqualTo("Xác nhận mật khẩu không trùng khớp!"));
         }
+        #endregion
 
-
-        // Test UpdateNhanVien với input sai
+        #region Test UpdateNhanVien
         [Test]
         public void UpdateNhanVien_EmptyHoTen_ReturnsInputError()
         {
@@ -127,5 +129,6 @@ namespace AssignmentTest
             var result = bll.UpdateNhanVien(nv, "654321");
             Assert.That(result, Is.EqualTo("Xác nhận mật khẩu không trùng khớp!"));
         }
+        #endregion
     }
 }
