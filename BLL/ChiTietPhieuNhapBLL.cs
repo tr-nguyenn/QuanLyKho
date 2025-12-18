@@ -14,6 +14,7 @@ namespace BLL
         //Khởi tạo đối tượng lớp ChiTietPhieuNhapDAL để xử lý các thao tác truy xuất dữ liệu thẻ lưu động từ cơ sở dữ liệu
         ChiTietPhieuNhapDAL CTPNDAL = new ChiTietPhieuNhapDAL();
 
+
         //Check input
         public string KiemTraInput(ChiTietPhieuNhapDTO ctp)
         {
